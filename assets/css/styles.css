@@ -801,9 +801,9 @@ h3 {
   text-decoration: none;
 }
 
-.film iframe {
+.film video {
   display: block;
-  border: 0;
+  object-fit: contain;
   background: var(--charcoal);
   position: absolute;
   inset: 0;
@@ -827,6 +827,7 @@ h3 {
   outline: 3px solid var(--silver);
 }
 
+.film video:focus-visible,
 .film-fallback:focus-visible {
   outline-offset: -4px;
 }
@@ -957,7 +958,7 @@ h3 {
     min-height: 0;
   }
 
-  .film-loaded iframe {
+  .film-loaded video {
     position: static;
     aspect-ratio: 16 / 9;
     height: auto;

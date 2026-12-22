@@ -23,7 +23,7 @@
   <title>Samuel C. Rhodes, Ph.D. | Political Scientist</title>
   <link rel="canonical" href="https://www.samrhodesphd.com/">
   <link rel="icon" href="assets/icons/favicon.svg?v=20261222i" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261222i">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261222j">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -212,7 +212,7 @@
             <h3 id="game-title">Monte Carlo Blackjack</h3>
           </header>
           <div class="film" id="introduction">
-            <a class="play" href="https://drive.google.com/file/d/1Y2oH0VW4eFUt9SKQZj4L4FTyNKCcE8tA/view?usp=drivesdk" rel="noreferrer" aria-label="Play How the simulation works, 1 minute 30 seconds">
+            <a class="play" href="https://www.dropbox.com/scl/fi/2np6slrg9jx4c1li8sk31/Monte-Carlo-Blackjack-1080p.mp4?rlkey=r8nui8zip1e4xl6nbqmf0001q&amp;dl=0" rel="noreferrer" aria-label="Play How the simulation works, 1 minute 30 seconds">
               <img src="assets/images/monte-carlo-salon.jpg" decoding="async" loading="lazy" width="1600" height="900" alt="A couple looks out over the French Riviera at sunset beyond a green blackjack table.">
               <span class="film-caption">
                 <span class="circle"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M6 3.5q0-1.8 1.7-.8l14 8.3q1.6 1 0 2l-14 8.3q-1.7 1-1.7-.8Z"/></svg></span>
@@ -306,22 +306,30 @@
       const cover = document.querySelector('.film .play');
       cover.addEventListener('click', event => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        const video = document.createElement('video');
+        if (!video.canPlayType('video/mp4')) return;
         event.preventDefault();
-        const frame = document.createElement('iframe');
-        frame.title = 'How the simulation works (1 minute 30 seconds)';
-        frame.allow = 'autoplay; fullscreen; picture-in-picture';
-        frame.allowFullscreen = true;
-        frame.referrerPolicy = 'no-referrer';
-        frame.src = 'https://drive.google.com/file/d/1Y2oH0VW4eFUt9SKQZj4L4FTyNKCcE8tA/preview';
+
+        // Use the same Dropbox share for inline playback and the public preview.
+        const source = new URL(cover.href);
+        source.searchParams.delete('dl');
+        source.searchParams.set('raw', '1');
+        video.controls = true;
+        video.playsInline = true;
+        video.poster = cover.querySelector('img').src;
+        video.setAttribute('aria-label', 'How the simulation works (1 minute 30 seconds)');
+        video.src = source.href;
 
         const fallback = document.createElement('a');
         fallback.href = cover.href;
         fallback.rel = 'noreferrer';
         fallback.className = 'film-fallback';
-        fallback.textContent = 'Open video in Google Drive ↗';
+        fallback.textContent = 'Open video in Dropbox ↗';
         cover.parentElement.classList.add('film-loaded');
-        cover.replaceWith(frame, fallback);
-        frame.focus({ preventScroll: true });
+        cover.replaceWith(video, fallback);
+        video.focus({ preventScroll: true });
+        // Start during the tap. Native controls remain available if playback is blocked.
+        video.play().catch(() => {});
       });
 
       const links = Array.from(document.querySelectorAll('.nav-list a[href^="#"]'));
