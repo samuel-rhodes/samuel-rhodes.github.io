@@ -23,7 +23,7 @@
 }
 
 html {
-  scroll-padding-top: 7rem;
+  scroll-padding-top: 0;
 }
 
 body {
@@ -435,50 +435,18 @@ h3 {
   font-weight: 700;
 }
 
-.teaching-figure {
-  margin-top: clamp(3.5rem, 7vw, 6rem);
-  margin-inline: auto;
-}
-
 .teaching-figure img {
   width: 100%;
   border: 1px solid var(--line);
   background: var(--paper);
 }
 
-.teaching-figure figcaption {
-  max-width: 64rem;
-}
-
-.teaching-grid {
-  display: grid;
-  gap: 1rem;
-  margin-top: clamp(3.5rem, 7vw, 6rem);
-}
-
-.teaching-panel {
-  padding: clamp(1.5rem, 4vw, 2.5rem);
-  background: var(--paper);
-  border: 1px solid var(--line);
-}
-
 .teaching-panel .eyebrow {
   color: var(--rust);
 }
 
-.history-note {
-  margin-top: 1rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--line);
-}
-
-.history-note p {
-  max-width: 60rem;
-  margin-bottom: 0;
-}
-
 .link-list {
-  margin-top: clamp(3rem, 6vw, 5rem);
+  margin-top: 2rem;
   border-top: 1px solid var(--line);
 }
 
@@ -593,8 +561,7 @@ h3 {
     gap: clamp(3rem, 8vw, 8rem);
   }
 
-  .about-notes,
-  .teaching-grid {
+  .about-notes {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -612,6 +579,10 @@ h3 {
 }
 
 @media (min-width: 64rem) {
+  html {
+    scroll-padding-top: 4.875rem;
+  }
+
   .site-header {
     position: sticky;
     top: 0;
@@ -630,11 +601,575 @@ h3 {
 
 @media (forced-colors: active) {
   .note-card,
-  .teaching-panel,
+  .game,
+  .platforms a,
   .button,
   .hero-figure img,
   .about-figure img,
   .teaching-figure img {
     border: 1px solid CanvasText;
+  }
+}
+
+/* Teaching and contact */
+#teaching {
+  padding-block: clamp(2.5rem, 4.5vw, 4.25rem) clamp(3rem, 6vw, 6rem);
+}
+
+#teaching .section-heading .text-link {
+  font-size: 0.93rem;
+  margin-top: 1.3rem;
+}
+
+#teaching .prose-lead {
+  font-size: clamp(1.1rem, 1.72vw, 1.31rem);
+  line-height: 1.56;
+}
+
+#teaching .prose-lead p:first-child {
+  margin-bottom: 0.7rem;
+}
+
+#teaching,
+#links {
+  scroll-margin: 0;
+}
+
+#links .section-grid {
+  grid-template-columns: 1fr;
+}
+
+#links .section-heading {
+  width: 100%;
+}
+
+#links h2 {
+  font-size: clamp(2.45rem, 5vw, 4.3rem);
+}
+
+#links {
+  padding-top: clamp(3rem, 6vw, 5.5rem);
+}
+
+.nav-list a[aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 0.45em;
+  text-decoration-color: var(--rust);
+  text-decoration-thickness: 2px;
+}
+
+/* Monte Carlo Blackjack */
+.game {
+  margin-top: clamp(2rem, 3.8vw, 3.3rem);
+  --gutter: clamp(1.5rem, 2.7vw, 2.15rem);
+  --deep: #233f41;
+  --cream: #fbf7e9;
+  --sun: #efd099;
+  background: var(--deep);
+  color: var(--cream);
+}
+
+.game-main {
+  display: grid;
+  grid-template-columns: minmax(0, 41.5fr) minmax(0, 58.5fr);
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas: "title film" "description film" "actions film";
+}
+
+.game-heading,
+.game-copy,
+.downloads {
+  padding-inline: var(--gutter);
+}
+
+.game-heading {
+  grid-area: title;
+  padding-top: var(--gutter);
+}
+
+.game .eyebrow {
+  color: var(--sun);
+  letter-spacing: 0.16em;
+  font-size: 0.73rem;
+  margin-bottom: 0.8rem;
+}
+
+.game h3 {
+  font-size: clamp(1.7rem, 3.23vw, 2.5rem);
+  line-height: 1.07;
+  font-weight: 500;
+  letter-spacing: -0.032em;
+  margin-bottom: 0;
+  text-wrap: balance;
+}
+
+.game-copy {
+  grid-area: description;
+  align-self: center;
+  padding-block: 1.18rem;
+}
+
+.game-copy p {
+  line-height: 1.5;
+  margin: 0;
+  color: #e4ece5;
+  font-size: 1rem;
+}
+
+.game-copy p + p {
+  margin-top: 0.75rem;
+}
+
+.offline {
+  font-size: 0.86rem;
+  color: #cedbd5;
+}
+
+.downloads {
+  grid-area: actions;
+  padding-bottom: var(--gutter);
+}
+
+.downloads p {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem 0.9rem;
+  flex-wrap: wrap;
+  font-size: 0.94rem;
+  font-weight: 650;
+  margin-bottom: 0.6rem;
+}
+
+.downloads p span {
+  font-size: 0.84rem;
+  font-weight: 400;
+  color: #c4d3ce;
+}
+
+.platforms {
+  display: grid;
+  grid-template-columns: 1fr 1.13fr 0.94fr;
+  gap: 0.52rem;
+}
+
+.platforms a,
+.notes-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.85rem;
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+
+.platforms a {
+  text-decoration: none;
+  line-height: 1.3;
+  min-width: 0;
+  color: #19393c;
+  background: var(--cream);
+}
+
+.platforms svg,
+.game-extras svg {
+  flex-shrink: 0;
+}
+
+.platforms a:hover,
+.play:hover .circle {
+  background: var(--sun);
+}
+
+/* Video cover and embedded player */
+.film {
+  grid-area: film;
+  position: relative;
+  background: #0d201f;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  align-self: stretch;
+  min-height: 100%;
+}
+
+.film .play,
+.film .play img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  display: block;
+}
+
+.film .play {
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.film iframe {
+  display: block;
+  border: 0;
+  background: #0a1919;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: calc(100% - 2.75rem);
+}
+
+.film-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 2.75rem;
+  font-size: 0.875rem;
+  color: var(--cream);
+}
+
+.game a:focus-visible,
+.game summary:focus-visible {
+  outline: 3px solid var(--sun);
+}
+
+.film-fallback:focus-visible,
+.game summary:focus-visible {
+  outline-offset: -4px;
+}
+
+.film .play img {
+  object-fit: cover;
+  object-position: 55% center;
+}
+
+.film .play:focus-visible {
+  outline-offset: -4px;
+}
+
+.film-caption {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  inset: auto 0 0;
+  gap: 0.85rem;
+  padding: 12% 5% 5%;
+  color: #fffdf5;
+  font-weight: 650;
+  font-size: 1.04rem;
+  background: linear-gradient(to top, rgba(4, 21, 21, 0.91), rgba(5, 23, 22, 0.55) 42%, transparent);
+}
+
+.circle {
+  width: 3.25rem;
+  height: 3.25rem;
+  display: grid;
+  place-items: center;
+  background: var(--cream);
+  color: #153536;
+  border-radius: 50%;
+  flex: none;
+}
+
+.circle svg {
+  width: 1.36rem;
+  height: 1.36rem;
+}
+
+.runtime {
+  font-size: 0.94rem;
+  font-variant-numeric: tabular-nums;
+  border-left: 1px solid #d6e3dc99;
+  padding-left: 0.85rem;
+  font-weight: 450;
+}
+
+.game-extras {
+  background: #1e3537;
+  padding: 0.18rem var(--gutter);
+  border-top: 1px solid #ffffff30;
+}
+
+.game-extras summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem 1.1rem;
+  flex-wrap: wrap;
+}
+
+.game-extras summary::-webkit-details-marker {
+  display: none;
+}
+
+.notes-toggle {
+  font-size: 0.87rem;
+  font-weight: 500;
+  gap: 0.55rem;
+}
+
+.game-extras summary:hover .notes-toggle {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.notes-toggle svg {
+  color: var(--sun);
+}
+
+.game-extras[open] .notes-toggle svg {
+  transform: rotate(180deg);
+}
+
+#setup {
+  border-top: 1px solid #ffffff30;
+  font-size: 0.95rem;
+  padding-top: 1rem;
+}
+
+#setup ul {
+  padding-left: 1.2rem;
+}
+
+.history-note {
+  color: var(--ink);
+  background: var(--paper);
+  padding: 1.55rem var(--gutter) 1.65rem;
+}
+
+.history-note p {
+  font-size: 1rem;
+  line-height: 1.65;
+  margin-bottom: 0;
+}
+
+.history-note strong {
+  font: 700 1.17em var(--serif);
+  padding-right: 0.2rem;
+}
+
+/* Political parties through simulation */
+.parties {
+  display: grid;
+  grid-template-columns: minmax(0, 0.73fr) minmax(0, 1.27fr);
+  gap: clamp(2rem, 5.4vw, 5rem);
+  align-items: center;
+  border-top: 1px solid var(--line);
+  margin-top: clamp(2.8rem, 5.4vw, 4.7rem);
+  padding-top: clamp(2.8rem, 5.4vw, 4.7rem);
+}
+
+.parties .teaching-figure {
+  grid-row: 1;
+  grid-column: 1;
+}
+
+.parties .teaching-panel {
+  grid-column: 2;
+}
+
+.parties h3 {
+  margin: 0 0 1.2rem;
+  font-weight: 500;
+  font-size: clamp(2.1rem, 3.5vw, 3.1rem);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.parties .teaching-panel p:not(.eyebrow) {
+  max-width: 54ch;
+  font-size: 1.09rem;
+}
+
+@media (max-width: 68rem) and (min-width: 57rem) {
+  .game-main {
+    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  }
+
+  .game {
+    --gutter: 1.33rem;
+  }
+
+  .game-copy {
+    padding-block: 0.86rem;
+  }
+
+  .game-copy p {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 56.99rem) {
+  .game-main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "title" "film" "description" "actions";
+  }
+
+  .film-loaded {
+    aspect-ratio: auto;
+    min-height: 0;
+  }
+
+  .film-loaded iframe {
+    position: static;
+    aspect-ratio: 16 / 9;
+    height: auto;
+  }
+
+  .film-fallback {
+    position: static;
+  }
+
+  .game-heading {
+    padding-block: 1.5rem;
+  }
+
+  .game .eyebrow {
+    margin-bottom: 0.6rem;
+  }
+
+  .game h3 {
+    font-size: clamp(1.6rem, 7.5vw, 2.55rem);
+  }
+
+  .game-copy {
+    padding-block: 1.35rem;
+  }
+
+  .parties {
+    grid-template-columns: 0.87fr 1.13fr;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  #teaching .section-grid,
+  .parties {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    align-items: stretch;
+  }
+
+  #teaching .section-heading .text-link {
+    margin-top: 0.7rem;
+  }
+
+  #teaching .section-heading .section-number {
+    margin-bottom: 0.45rem;
+  }
+
+  .teaching-figure {
+    max-width: 30rem;
+  }
+
+  .game {
+    --gutter: 1.25rem;
+  }
+
+  .game-extras summary {
+    gap: 0 0.5rem;
+  }
+
+  .film-caption {
+    gap: 0.67rem;
+    font-size: 0.93rem;
+  }
+
+  .runtime {
+    padding-left: 0.67rem;
+    font-size: 0.86rem;
+  }
+
+  .circle {
+    width: 2.62rem;
+    height: 2.62rem;
+  }
+
+  .circle svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .parties .teaching-panel p:not(.eyebrow) {
+    font-size: 1rem;
+  }
+
+  .parties h3 {
+    text-wrap: pretty;
+  }
+}
+
+@media (max-width: 32rem) {
+  .game-extras summary {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .offline {
+    padding: 0 0 0.65rem;
+    font-size: 0.79rem;
+  }
+
+  .platforms {
+    gap: 0.4rem;
+  }
+
+  .platforms a {
+    font-size: 0.84rem;
+    gap: 0.25rem;
+  }
+
+  .platforms svg {
+    width: 0.87rem;
+  }
+
+  .downloads p {
+    justify-content: space-between;
+    gap: 0.1rem 0.4rem;
+  }
+
+  .history-note p {
+    font-size: 0.97rem;
+  }
+}
+
+@media (max-width: 23rem) {
+  .game {
+    --gutter: 0.94rem;
+  }
+
+  .platforms a {
+    font-size: 0.76rem;
+  }
+
+  .platforms svg {
+    display: none;
+  }
+
+  .film-caption {
+    gap: 0.52rem;
+    font-size: 0.8rem;
+  }
+
+  .circle {
+    width: 2.2rem;
+    height: 2.2rem;
+  }
+
+  .runtime {
+    font-size: 0.79rem;
+    padding-left: 0.52rem;
+  }
+
+  .downloads p {
+    font-size: 0.85rem;
+  }
+
+  .downloads p span {
+    font-size: 0.76rem;
   }
 }

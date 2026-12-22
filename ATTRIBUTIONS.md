@@ -45,3 +45,7 @@ No license statement is asserted.
 - Copyright may apply.
 
 This record does not characterize the photograph as public domain, rights-cleared, or licensed.
+
+## Monte Carlo Blackjack
+
+The video cover shows a fictional casino salon on the French Riviera. Samuel C. Rhodes used OpenAI ImageGen to create the illustration for the introductory film, with the game’s title artwork as a reference. The website uses a 1600 × 900 JPEG copy.
