@@ -1,11 +1,12 @@
 /* Steel blue and walnut. Samples from the original American Landscape
-   PNG converted to sRGB. Keep the same five colors in both appearances. */
+   PNG converted to sRGB. Keep the same six colors in both appearances. */
 :root {
   color-scheme: light dark;
   --steel: #5d6872;
   --ivory: #eae6d9;
   --walnut: #644a3c;
-  --sky: #8ea5ab;
+  --stone: #d0c7b2;
+  --green: #485b4f;
   --charcoal: #353639;
   --charcoal-rgb: 53, 54, 57;
   --ivory-rgb: 234, 230, 217;
@@ -250,8 +251,8 @@ h3 {
   background: var(--ivory);
 }
 
-.section-sky {
-  background: var(--sky);
+.section-stone {
+  background: var(--stone);
 }
 
 .section-dark {
@@ -373,7 +374,7 @@ h3 {
 }
 
 .note-card-accent {
-  background: var(--steel);
+  background: var(--green);
   color: var(--ivory);
 }
 
@@ -447,7 +448,7 @@ h3 {
   background: var(--ivory);
 }
 
-.section-sky .section-number,
+.section-stone .section-number,
 .teaching-panel .eyebrow {
   color: var(--charcoal);
 }
@@ -693,7 +694,7 @@ h3 {
 }
 
 .game .eyebrow {
-  color: var(--sky);
+  color: var(--stone);
   letter-spacing: 0.16em;
   font-size: 0.73rem;
   margin-bottom: 0.8rem;
@@ -763,7 +764,7 @@ h3 {
 
 .platforms a:hover,
 .play:hover .circle {
-  background: var(--sky);
+  background: var(--stone);
 }
 
 /* Video cover and embedded player */
