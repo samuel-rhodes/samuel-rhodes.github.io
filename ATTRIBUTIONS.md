@@ -49,3 +49,20 @@ This record does not characterize the photograph as public domain, rights-cleare
 ## Monte Carlo Blackjack
 
 The video cover shows a fictional casino salon on the French Riviera. Samuel C. Rhodes used OpenAI ImageGen to create the illustration for the introductory film, with the game’s title artwork as a reference. The website uses a 1600 × 900 JPEG copy.
+
+## Website typography
+
+The site uses Charter where available. It serves three Latin web subsets of [XCharter](https://ctan.org/pkg/xcharter) by Michael Sharpe for other readers. The Roman, Italic and Bold files were converted from OpenType to WOFF2 with FontTools. The original notice is included in each file.
+
+      (c) Copyright 1989-1992, Bitstream Inc., Cambridge, MA.
+
+      You are hereby granted permission under all Bitstream propriety rights
+      to use, copy, modify, sublicense, sell, and redistribute the 4
+      Bitstream Charter (r) Type 1 outline fonts for any purpose and without
+      restriction; provided, that this notice is left intact on all copies
+      of such fonts and that Bitstream's trademark is acknowledged as shown
+      below on all unmodified copies of the 4 Charter Type 1 fonts.
+
+        BITSTREAM CHARTER is a registered trademark of Bitstream Inc.
+
+    Portions of the font modifications are Copyright (c) 2009--2012, Andrey Panov; Copyright (c) 2013--2024, Michael Sharpe.
