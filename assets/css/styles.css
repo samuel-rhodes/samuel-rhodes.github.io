@@ -1,16 +1,23 @@
-/* Steel blue and walnut. Samples from the original American Landscape
-   PNG converted to sRGB. Keep the same six colors in both appearances. */
+/* Charles Sheeler, American Landscape. Colors sampled in sRGB from
+   the original PNG. The same surfaces are used in both appearances. */
 :root {
   color-scheme: light dark;
-  --steel: #5d6872;
-  --ivory: #eae6d9;
-  --walnut: #644a3c;
-  --stone: #d0c7b2;
-  --green: #485b4f;
+  --navy: #31404e;
+  --espresso: #393531;
+  --graphite: #3d3935;
+  --umber: #523c30;
+  --warm-gray: #484440;
   --charcoal: #353639;
+  --walnut: #53483d;
+  --taupe: #877660;
+  --gray: #72716b;
+  --rust: #8d5b3e;
+  --green: #485b4f;
+  --sage: #bec8bd;
+  --silver: #d5d6d2;
   --charcoal-rgb: 53, 54, 57;
-  --ivory-rgb: 234, 230, 217;
-  --line: rgba(var(--charcoal-rgb), 0.26);
+  --silver-rgb: 213, 214, 210;
+  --line: rgba(var(--silver-rgb), 0.26);
   --serif: Georgia, "Times New Roman", Times, serif;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   --shell: 72rem;
@@ -29,8 +36,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--ivory);
-  color: var(--charcoal);
+  background: var(--espresso);
+  color: var(--silver);
   font-family: var(--sans);
   font-size: 1rem;
   line-height: 1.7;
@@ -54,7 +61,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 0.18rem solid var(--ivory);
+  outline: 0.18rem solid var(--silver);
   outline-offset: 0.14rem;
   box-shadow: 0 0 0 0.38rem var(--charcoal);
 }
@@ -116,7 +123,7 @@ h3 {
   left: 0.75rem;
   padding: 0.7rem 1rem;
   background: var(--charcoal);
-  color: var(--ivory);
+  color: var(--silver);
   font-weight: 700;
   transform: translateY(-160%);
 }
@@ -140,7 +147,7 @@ h3 {
 .site-header {
   position: relative;
   z-index: 20;
-  background: var(--ivory);
+  background: var(--charcoal);
   border-bottom: 1px solid var(--line);
 }
 
@@ -178,14 +185,14 @@ h3 {
 }
 
 .nav-list a:hover {
-  color: var(--walnut);
+  color: var(--silver);
   text-decoration: underline;
   text-underline-offset: 0.45em;
 }
 
 .hero {
-  background: var(--steel);
-  color: var(--ivory);
+  background: var(--navy);
+  color: var(--silver);
 }
 
 .hero-grid {
@@ -213,14 +220,14 @@ h3 {
 .hero-role {
   max-width: 36rem;
   margin-bottom: 2rem;
-  color: var(--ivory);
+  color: var(--silver);
   font-size: clamp(1.15rem, 2.2vw, 1.45rem);
   line-height: 1.5;
 }
 
 .hero-link {
   align-self: flex-start;
-  color: var(--ivory);
+  color: var(--silver);
 }
 
 .hero-figure {
@@ -231,13 +238,13 @@ h3 {
 
 .hero-figure img {
   width: 100%;
-  border: 1px solid rgba(var(--ivory-rgb), 0.28);
+  border: 1px solid rgba(var(--silver-rgb), 0.28);
 }
 
 .hero-figure figcaption {
   max-width: 52rem;
   margin-top: 0.8rem;
-  color: var(--ivory);
+  color: var(--silver);
   font-size: 0.76rem;
   line-height: 1.5;
 }
@@ -247,17 +254,12 @@ h3 {
   scroll-margin-top: 1rem;
 }
 
-.section-light {
-  background: var(--ivory);
+#about {
+  background: var(--espresso);
 }
 
-.section-stone {
-  background: var(--stone);
-}
-
-.section-dark {
-  background: var(--walnut);
-  color: var(--ivory);
+#research {
+  background: var(--umber);
 }
 
 .section-grid {
@@ -266,17 +268,17 @@ h3 {
 }
 
 .section-heading {
-  border-top: 1px solid currentColor;
+  border-top: 1px solid var(--taupe);
   padding-top: 1.25rem;
 }
 
 .section-number {
   margin-bottom: 1rem;
-  color: var(--walnut);
+  color: var(--silver);
 }
 
-.section-dark .section-number {
-  color: var(--ivory);
+#research .section-number {
+  color: var(--sage);
 }
 
 .prose {
@@ -312,23 +314,21 @@ h3 {
   text-decoration: none;
 }
 
-.button-light {
-  color: var(--ivory);
+#research .button {
+  background: var(--green);
+  color: var(--silver);
 }
 
-.button-dark {
-  background: var(--steel);
-  color: var(--ivory);
+.error-card .button {
+  background: var(--navy);
+  color: var(--silver);
 }
 
-.button-light:hover {
-  background: var(--ivory);
-  border-color: var(--ivory);
-  color: var(--walnut);
-}
-
-.button-dark:hover {
-  background: var(--walnut);
+#research .button:hover,
+.error-card .button:hover {
+  background: var(--silver);
+  border-color: var(--silver);
+  color: var(--charcoal);
 }
 
 .about-notes {
@@ -356,26 +356,21 @@ h3 {
   width: 100%;
   aspect-ratio: 1;
   border: 1px solid var(--line);
-  background: var(--ivory);
+  background: var(--graphite);
 }
 
 .about-figure figcaption,
 .teaching-figure figcaption {
   margin-top: 0.75rem;
-  color: var(--charcoal);
+  color: var(--silver);
   font-size: 0.78rem;
   line-height: 1.5;
 }
 
 .note-card {
   padding: clamp(1.5rem, 4vw, 2.5rem);
-  border: 1px solid var(--line);
-  background: var(--ivory);
-}
-
-.note-card-accent {
-  background: var(--green);
-  color: var(--ivory);
+  border: 1px solid var(--gray);
+  background: var(--graphite);
 }
 
 .note-card p:not(.eyebrow) {
@@ -383,11 +378,9 @@ h3 {
 }
 
 .note-card .eyebrow {
-  color: var(--walnut);
-}
-
-.note-card-accent .eyebrow {
-  color: var(--ivory);
+  color: var(--silver);
+  border-inline-start: 4px solid var(--rust);
+  padding-inline-start: 0.7rem;
 }
 
 .publications {
@@ -396,7 +389,7 @@ h3 {
 
 .publications > h3 {
   padding-bottom: 1.25rem;
-  border-bottom: 1px solid rgba(var(--ivory-rgb), 0.36);
+  border-bottom: 1px solid rgba(var(--silver-rgb), 0.36);
 }
 
 .publication-list {
@@ -411,7 +404,7 @@ h3 {
   display: grid;
   gap: 0.75rem;
   padding: 1.75rem 0 1.75rem 3.1rem;
-  border-bottom: 1px solid rgba(var(--ivory-rgb), 0.22);
+  border-bottom: 1px solid rgba(var(--silver-rgb), 0.22);
   counter-increment: publications;
 }
 
@@ -419,7 +412,7 @@ h3 {
   position: absolute;
   top: 1.75rem;
   left: 0;
-  color: var(--ivory);
+  color: var(--sage);
   content: counter(publications, decimal-leading-zero);
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -438,19 +431,18 @@ h3 {
 
 .publication-list a {
   justify-self: start;
-  color: var(--ivory);
+  color: var(--silver);
   font-weight: 700;
 }
 
 .teaching-figure img {
   width: 100%;
   border: 1px solid var(--line);
-  background: var(--ivory);
+  background: var(--charcoal);
 }
 
-.section-stone .section-number,
 .teaching-panel .eyebrow {
-  color: var(--charcoal);
+  color: var(--silver);
 }
 
 .link-list {
@@ -470,7 +462,7 @@ h3 {
 }
 
 .link-list > a:hover strong {
-  color: var(--walnut);
+  color: var(--silver);
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
@@ -486,14 +478,14 @@ h3 {
 }
 
 .link-list small {
-  color: var(--steel);
+  color: var(--silver);
   font-size: 0.9rem;
 }
 
 .site-footer {
   padding-block: 2.5rem;
-  background: var(--steel);
-  color: var(--ivory);
+  background: var(--navy);
+  color: var(--silver);
 }
 
 .footer-inner {
@@ -507,7 +499,7 @@ h3 {
 }
 
 .footer-inner p:first-child {
-  color: var(--ivory);
+  color: var(--silver);
   font-family: var(--serif);
   font-size: 1.15rem;
   font-weight: 700;
@@ -515,7 +507,7 @@ h3 {
 
 .error-page {
   min-height: 100vh;
-  background: var(--ivory);
+  background: var(--espresso);
 }
 
 .error-main {
@@ -529,12 +521,9 @@ h3 {
   max-width: 48rem;
 }
 
-.error-card .eyebrow {
-  color: var(--walnut);
-}
-
+.error-card .eyebrow,
 .error-card h1 {
-  color: var(--steel);
+  color: var(--silver);
 }
 
 .error-card p:not(.eyebrow) {
@@ -621,6 +610,7 @@ h3 {
 
 /* Teaching and contact */
 #teaching {
+  background: var(--warm-gray);
   padding-block: clamp(2.5rem, 4.5vw, 4.25rem) clamp(3rem, 6vw, 6rem);
 }
 
@@ -657,13 +647,14 @@ h3 {
 }
 
 #links {
+  background: var(--graphite);
   padding-top: clamp(3rem, 6vw, 5.5rem);
 }
 
 .nav-list a[aria-current] {
   text-decoration: underline;
   text-underline-offset: 0.45em;
-  text-decoration-color: var(--walnut);
+  text-decoration-color: var(--silver);
   text-decoration-thickness: 2px;
 }
 
@@ -672,7 +663,7 @@ h3 {
   margin-top: clamp(2rem, 3.8vw, 3.3rem);
   --gutter: clamp(1.5rem, 2.7vw, 2.15rem);
   background: var(--charcoal);
-  color: var(--ivory);
+  color: var(--silver);
 }
 
 .game-main {
@@ -694,7 +685,7 @@ h3 {
 }
 
 .game .eyebrow {
-  color: var(--stone);
+  color: var(--silver);
   letter-spacing: 0.16em;
   font-size: 0.73rem;
   margin-bottom: 0.8rem;
@@ -718,7 +709,7 @@ h3 {
 .game-copy p {
   line-height: 1.5;
   margin: 0;
-  color: var(--ivory);
+  color: var(--silver);
   font-size: 1rem;
 }
 
@@ -755,7 +746,7 @@ h3 {
   line-height: 1.3;
   min-width: 0;
   color: var(--charcoal);
-  background: var(--ivory);
+  background: var(--silver);
 }
 
 .platforms svg {
@@ -764,7 +755,9 @@ h3 {
 
 .platforms a:hover,
 .play:hover .circle {
-  background: var(--stone);
+  background: var(--walnut);
+  color: var(--silver);
+  box-shadow: inset 0 0 0 1px var(--silver);
 }
 
 /* Video cover and embedded player */
@@ -812,11 +805,11 @@ h3 {
   width: 100%;
   height: 2.75rem;
   font-size: 0.875rem;
-  color: var(--ivory);
+  color: var(--silver);
 }
 
 .game a:focus-visible {
-  outline: 3px solid var(--ivory);
+  outline: 3px solid var(--silver);
 }
 
 .film-fallback:focus-visible {
@@ -839,7 +832,7 @@ h3 {
   inset: auto 0 0;
   gap: 0.85rem;
   padding: 12% 5% 5%;
-  color: var(--ivory);
+  color: var(--silver);
   font-weight: 650;
   font-size: 1.04rem;
   background: linear-gradient(to top, rgba(var(--charcoal-rgb), 0.97), rgba(var(--charcoal-rgb), 0.88) 46%, rgba(var(--charcoal-rgb), 0));
@@ -850,7 +843,7 @@ h3 {
   height: 3.25rem;
   display: grid;
   place-items: center;
-  background: var(--ivory);
+  background: var(--silver);
   color: var(--charcoal);
   border-radius: 50%;
   flex: none;
@@ -864,14 +857,14 @@ h3 {
 .runtime {
   font-size: 0.94rem;
   font-variant-numeric: tabular-nums;
-  border-left: 1px solid rgba(var(--ivory-rgb), 0.6);
+  border-left: 1px solid rgba(var(--silver-rgb), 0.6);
   padding-left: 0.85rem;
   font-weight: 450;
 }
 
 .history-note {
-  color: var(--charcoal);
-  background: var(--ivory);
+  color: var(--silver);
+  background: var(--walnut);
   padding: 1.55rem var(--gutter) 1.65rem;
 }
 
