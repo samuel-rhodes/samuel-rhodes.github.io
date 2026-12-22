@@ -12,7 +12,7 @@
   --taupe: #877660;
   --gray: #72716b;
   --rust: #8d5b3e;
-  --green: #485b4f;
+  --green: #434e49;
   --sage: #bec8bd;
   --silver: #d5d6d2;
   --charcoal-rgb: 53, 54, 57;
@@ -315,7 +315,7 @@ h3 {
 }
 
 #research .button {
-  background: var(--green);
+  background: var(--graphite);
   color: var(--silver);
 }
 
@@ -482,29 +482,6 @@ h3 {
   font-size: 0.9rem;
 }
 
-.site-footer {
-  padding-block: 2.5rem;
-  background: var(--navy);
-  color: var(--silver);
-}
-
-.footer-inner {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.footer-inner p {
-  margin-bottom: 0;
-}
-
-.footer-inner p:first-child {
-  color: var(--silver);
-  font-family: var(--serif);
-  font-size: 1.15rem;
-  font-weight: 700;
-}
-
 .error-page {
   min-height: 100vh;
   background: var(--espresso);
@@ -566,12 +543,6 @@ h3 {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: start;
     gap: 2.5rem;
-  }
-
-  .footer-inner {
-    flex-direction: row;
-    align-items: baseline;
-    justify-content: space-between;
   }
 }
 
@@ -647,8 +618,8 @@ h3 {
 }
 
 #links {
-  background: var(--graphite);
-  padding-top: clamp(3rem, 6vw, 5.5rem);
+  background: var(--green);
+  padding-block: clamp(3rem, 6vw, 5.5rem) 3rem;
 }
 
 .nav-list a[aria-current] {

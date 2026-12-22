@@ -22,8 +22,8 @@
   <meta name="twitter:image:alt" content="Samuel C. Rhodes smiling in a university interior.">
   <title>Samuel C. Rhodes, Ph.D. | Political Scientist</title>
   <link rel="canonical" href="https://www.samrhodesphd.com/">
-  <link rel="icon" href="assets/icons/favicon.svg?v=20261222e" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261222e">
+  <link rel="icon" href="assets/icons/favicon.svg?v=20261222f" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261222f">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -300,13 +300,6 @@
 
   </main>
 
-  <footer class="site-footer">
-    <div class="shell footer-inner">
-      <p>Samuel C. Rhodes, Ph.D.</p>
-      <p>Assistant Professor of Political Science · Moravian University</p>
-    </div>
-  </footer>
-
   <script>
     (() => {
       // Only contact the video service after a visitor chooses to watch.
@@ -338,7 +331,10 @@
         const firstBelow = sections.findIndex(section =>
           section.getBoundingClientRect().top > window.innerHeight * 0.32
         );
-        const next = links[(firstBelow < 0 ? links.length : firstBelow) - 1];
+        // On tall screens, the last heading may never reach the threshold.
+        const atEnd = window.scrollY > 0 &&
+          window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+        const next = links[(atEnd || firstBelow < 0 ? links.length : firstBelow) - 1];
         if (current === next) return;
         if (current) current.removeAttribute('aria-current');
         if (next) next.setAttribute('aria-current', 'location');
